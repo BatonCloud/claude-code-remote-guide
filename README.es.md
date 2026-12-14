@@ -6,7 +6,7 @@ Lanzaste una tarea larga en Claude Code (o en Codex) y ahora tienes que irte de 
 
 Todo lo que aparece aquí sale de la documentación enlazada al final de cada sección y se comprobó en diciembre de 2026. Las funciones cambian; si algo está desactualizado, abre un issue.
 
-> **Aviso de transparencia:** esta guía la mantiene [BatonCloud](https://batoncloud.org), que es la opción 5 de más abajo. Las opciones 1 a 4 no tienen nada que ver con nosotros, y hemos intentado describir todas las opciones de forma equilibrada. Las correcciones son bienvenidas.
+> **Aviso de transparencia:** esta guía la mantiene [BatonCloud](https://batoncloud.org/?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=es), que es la opción 5 de más abajo. Las opciones 1 a 4 no tienen nada que ver con nosotros, y hemos intentado describir todas las opciones de forma equilibrada. Las correcciones son bienvenidas.
 
 ## Resumen
 
@@ -114,7 +114,7 @@ Fuentes: [Instalación de Claude Code](https://code.claude.com/docs/en/setup), [
 
 Un servicio alojado te da un servidor en la nube listo para usar con agentes de programación, así que te ahorras la configuración del servidor de la opción 4.
 
-Lo que ofrece [BatonCloud](https://batoncloud.org/remote-ai-coding), sin adornos:
+Lo que ofrece [BatonCloud](https://batoncloud.org/remote-ai-coding?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=es), sin adornos:
 - Tu propio servidor aislado (microVM) con Claude Code preinstalado; puedes instalar Codex y otras herramientas en el mismo servidor.
 - Una terminal en el navegador (desde el plan Standard) que también funciona en el navegador del teléfono; las apps llegarán pronto.
 - Puedes usar tu propia clave de API de Anthropic en cualquier plan.

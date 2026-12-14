@@ -6,7 +6,7 @@ Claude Code(또는 Codex)에서 오래 걸리는 작업을 시작했는데, 이�
 
 여기 나온 내용은 모두 각 섹션 아래에 링크한 문서를 바탕으로 하며, 2026년 12월에 확인했습니다. 기능은 바뀔 수 있으니, 오래된 내용이 있다면 issue를 열어 주세요.
 
-> **고지:** 이 가이드는 [BatonCloud](https://batoncloud.org)가 관리하며, BatonCloud는 아래의 방법 5에 해당합니다. 방법 1~4는 저희와 관련이 없고, 모든 방법을 공정하게 설명하려고 노력했습니다. 잘못된 부분은 언제든 알려 주세요.
+> **고지:** 이 가이드는 [BatonCloud](https://batoncloud.org/?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=ko)가 관리하며, BatonCloud는 아래의 방법 5에 해당합니다. 방법 1~4는 저희와 관련이 없고, 모든 방법을 공정하게 설명하려고 노력했습니다. 잘못된 부분은 언제든 알려 주세요.
 
 ## 한눈에 비교
 
@@ -114,7 +114,7 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 
 호스팅 서비스를 쓰면 코딩 에이전트용 클라우드 서버가 바로 쓸 수 있는 상태로 제공되므로, 방법 4의 서버 구축 과정을 건너뛸 수 있습니다.
 
-[BatonCloud](https://batoncloud.org/remote-ai-coding)가 제공하는 것을 있는 그대로 적으면 다음과 같습니다.
+[BatonCloud](https://batoncloud.org/remote-ai-coding?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=ko)가 제공하는 것을 있는 그대로 적으면 다음과 같습니다.
 - Claude Code가 미리 설치된, 나만 쓰는 격리된 서버(microVM). 같은 서버에 Codex와 다른 도구도 설치할 수 있습니다.
 - 휴대폰 브라우저에서도 쓸 수 있는 브라우저 터미널(Standard 요금제부터). 앱은 곧 출시될 예정입니다.
 - 모든 요금제에서 본인의 Anthropic API 키를 사용할 수 있습니다.

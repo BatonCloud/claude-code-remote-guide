@@ -6,7 +6,7 @@
 
 本文內容全部取自各節下方連結的文件，並於 2026 年 12 月確認過。功能可能會改變；如果發現內容過時，歡迎開 issue 告訴我們。
 
-> **揭露聲明：** 本指南由 [BatonCloud](https://batoncloud.org) 維護，也就是下方的方法 5。方法 1–4 與我們無關，我們也盡量持平地介紹每一種方法。歡迎指正。
+> **揭露聲明：** 本指南由 [BatonCloud](https://batoncloud.org/?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=zh-hant) 維護，也就是下方的方法 5。方法 1–4 與我們無關，我們也盡量持平地介紹每一種方法。歡迎指正。
 
 ## 一覽比較
 
@@ -114,7 +114,7 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 
 託管服務會直接提供一台現成、專供程式開發 AI 代理使用的雲端伺服器，省去方法 4 的伺服器架設工作。
 
-[BatonCloud](https://batoncloud.org/remote-ai-coding) 提供的內容，直接說明如下：
+[BatonCloud](https://batoncloud.org/remote-ai-coding?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=zh-hant) 提供的內容，直接說明如下：
 - 一台屬於你、彼此隔離的伺服器（microVM），已預先安裝 Claude Code；同一台伺服器上也能安裝 Codex 和其他工具。
 - 瀏覽器終端機（Standard 方案起），用手機瀏覽器也能使用；App 即將推出。
 - 所有方案都可以使用你自己的 Anthropic API 金鑰。

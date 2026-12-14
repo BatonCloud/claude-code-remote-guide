@@ -6,7 +6,7 @@ Claude Code（または Codex）で時間のかかるタスクを始めたけれ
 
 内容はすべて、各セクションの下にリンクしたドキュメントをもとにしており、2026 年 12 月に確認したものです。機能は変わることがあるので、情報が古くなっていたら issue を立ててください。
 
-> **開示：** このガイドは [BatonCloud](https://batoncloud.org) が管理しています。BatonCloud は下記の方法 5 にあたります。方法 1〜4 に私たちは関わっておらず、どの方法も公平に説明するよう心がけました。誤りのご指摘を歓迎します。
+> **開示：** このガイドは [BatonCloud](https://batoncloud.org/?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=ja) が管理しています。BatonCloud は下記の方法 5 にあたります。方法 1〜4 に私たちは関わっておらず、どの方法も公平に説明するよう心がけました。誤りのご指摘を歓迎します。
 
 ## 比較表
 
@@ -114,7 +114,7 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 
 ホスティング型のサービスを使うと、コーディングエージェント用のクラウドサーバーがすぐ使える状態で用意されるので、方法 4 のサーバー構築を省けます。
 
-[BatonCloud](https://batoncloud.org/remote-ai-coding) で使えるもの（ありのままに書きます）：
+[BatonCloud](https://batoncloud.org/remote-ai-coding?utm_source=github&utm_medium=referral&utm_campaign=remote-guide&utm_content=ja) で使えるもの（ありのままに書きます）：
 - Claude Code がプリインストールされた、自分専用の分離されたサーバー（microVM）。同じサーバーに Codex などのツールもインストールできます。
 - スマホのブラウザでも使えるブラウザターミナル（Standard プラン以上）。アプリは近日公開予定です。
 - どのプランでも、自分の Anthropic API キーを使えます。
