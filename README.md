@@ -1,5 +1,7 @@
 # Claude Code & Codex remotely: 5 ways to keep them running and check in from your phone
 
+**English** · [日本語](README.ja.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md)
+
 You started a long task in Claude Code (or Codex), and now you need to leave your desk. This guide compares the five practical ways to keep the agent working and check on it from your phone or another computer, with the exact commands for each.
 
 Everything here is taken from the official docs linked under each section, checked in December 2026. Features change; if something is out of date, please open an issue.
