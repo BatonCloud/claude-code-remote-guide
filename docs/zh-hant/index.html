@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遠端使用 Claude Code 與 Codex：讓它持續執行、用手機查看進度的 5 種方法</title>
+<meta name="description" content="你在 Claude Code（或 Codex）裡啟動了一個要跑很久的任務，現在卻得離開座位。本指南比較 5 種實用的做法，讓 AI 代理繼續工作，同時能從手機或另一台電腦查看進度，每一種都附上具體指令。">
+<link rel="canonical" href="https://batoncloud.github.io/claude-code-remote-guide/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://batoncloud.github.io/claude-code-remote-guide/">
+<link rel="alternate" hreflang="ja" href="https://batoncloud.github.io/claude-code-remote-guide/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://batoncloud.github.io/claude-code-remote-guide/zh-hant/">
+<link rel="alternate" hreflang="ko" href="https://batoncloud.github.io/claude-code-remote-guide/ko/">
+<link rel="alternate" hreflang="de" href="https://batoncloud.github.io/claude-code-remote-guide/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://batoncloud.github.io/claude-code-remote-guide/pt-br/">
+<link rel="alternate" hreflang="fr" href="https://batoncloud.github.io/claude-code-remote-guide/fr/">
+<link rel="alternate" hreflang="es" href="https://batoncloud.github.io/claude-code-remote-guide/es/">
+<link rel="alternate" hreflang="it" href="https://batoncloud.github.io/claude-code-remote-guide/it/">
+<link rel="alternate" hreflang="x-default" href="https://batoncloud.github.io/claude-code-remote-guide/">
+<style>body{max-width:860px;margin:0 auto;padding:24px 18px 64px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans CJK JP","Noto Sans KR",sans-serif;color:#1f2328;background:#fff}
+a{color:#0969da}h1{font-size:1.9em;line-height:1.3}h2{margin-top:2em;border-bottom:1px solid #d0d7de;padding-bottom:.3em}
+pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8fa;padding:.1em .3em;border-radius:4px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d0d7de;padding:6px 10px;vertical-align:top}blockquote{margin:0;padding:0 1em;color:#59636e;border-left:4px solid #d0d7de}
+footer{margin-top:48px;font-size:13px;color:#59636e}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}a{color:#4493f8}pre,code{background:#161b22}th,td{border-color:#30363d}h2{border-color:#30363d}}</style>
+</head>
+<body>
+<main>
+<h1 dir="auto">遠端使用 Claude Code 與 Codex：讓它持續執行、用手機查看進度的 5 種方法</h1>
+<p dir="auto"><a href="https://batoncloud.github.io/claude-code-remote-guide/">English</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/ja/">日本語</a> · <strong>繁體中文</strong> · <a href="https://batoncloud.github.io/claude-code-remote-guide/ko/">한국어</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/de/">Deutsch</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/pt-br/">Português (Brasil)</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/fr/">Français</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/es/">Español</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/it/">Italiano</a></p>
+<p dir="auto">你在 Claude Code（或 Codex）裡啟動了一個要跑很久的任務，現在卻得離開座位。本指南比較 5 種實用的做法，讓 AI 代理繼續工作，同時能從手機或另一台電腦查看進度，每一種都附上具體指令。</p>
+<p dir="auto">本文內容全部取自各節下方連結的文件，並於 2026 年 12 月確認過。功能可能會改變；如果發現內容過時，歡迎開 issue 告訴我們。</p>
+<blockquote>
+<p dir="auto"><strong>揭露聲明：</strong> 本指南由 <a href="https://batoncloud.org/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=remote-guide-pages&amp;utm_content=zh-hant" rel="nofollow">BatonCloud</a> 維護，也就是下方的方法 5。方法 1–4 與我們無關，我們也盡量持平地介紹每一種方法。歡迎指正。</p>
+</blockquote>
+<h2 dir="auto">一覽比較</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>筆電闔上仍會繼續執行</th>
+<th>支援 Codex</th>
+<th>使用自己的 API 金鑰</th>
+<th>需要準備</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Remote Control</td>
+<td>否（電腦必須保持開機）</td>
+<td>否</td>
+<td>否</td>
+<td>Claude 付費方案</td>
+</tr>
+<tr>
+<td>2. 雲端工作階段（Claude Code on the web）</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+<td>Claude 付費方案</td>
+</tr>
+<tr>
+<td>3. 自己的電腦 + SSH + tmux</td>
+<td>否（電腦必須保持開機）</td>
+<td>是</td>
+<td>是</td>
+<td>從外部連線所需的連接埠轉送或 VPN</td>
+</tr>
+<tr>
+<td>4. VPS + SSH + tmux</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>一台自己架設、自己維護的伺服器</td>
+</tr>
+<tr>
+<td>5. 託管式 AI 代理伺服器（例如 BatonCloud）</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>按月計費的付費方案</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>快速選擇：</strong></p>
+<ul dir="auto">
+<li>你有 Claude 方案，電腦也會一直開著 → <strong>1. Remote Control</strong>。</li>
+<li>你有 Claude 方案，而且想闔上筆電 → <strong>2. 雲端工作階段</strong>。</li>
+<li>你用 Codex、API 金鑰或其他終端機工具 → <strong>3</strong>、<strong>4</strong> 或 <strong>5</strong>，看你的電腦會不會一直開著，以及你想不想自己管伺服器。</li>
+</ul>
+<hr>
+<h2 dir="auto">1. Remote Control（Claude Code 內建）</h2>
+<p dir="auto">Remote Control 可以把手機上的 Claude App（iOS / Android）或瀏覽器中的 <a href="https://claude.ai/code" rel="nofollow">claude.ai/code</a>，連到<strong>在你自己電腦上執行</strong>的 Claude Code 工作階段。</p>
+<p dir="auto">啟動方式有以下幾種：</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude remote-control      <span class="pl-c"><span class="pl-c">#</span> alias: claude rc (server mode)</span>
+claude --remote-control    <span class="pl-c"><span class="pl-c">#</span> alias: --rc</span></pre></div>
+<p dir="auto">或者在執行中的工作階段裡輸入 <code class="notranslate">/remote-control</code>（別名 <code class="notranslate">/rc</code>）。</p>
+<p dir="auto">注意事項：</p>
+<ul dir="auto">
+<li>Pro、Max、Ultra、Team 和 Enterprise 方案都能使用。<strong>不支援 API 金鑰。</strong> Team 和 Enterprise 方案需要先由組織的 Owner 開啟這項功能。</li>
+<li>你的電腦必須保持開機，<code class="notranslate">claude</code> 程序也必須持續執行。如果筆電進入睡眠或網路中斷，等電腦重新上線後，Claude Code 會自動重新連線。</li>
+</ul>
+<p dir="auto">來源：<a href="https://code.claude.com/docs/en/remote-control" rel="nofollow">Remote Control 文件</a></p>
+<h2 dir="auto">2. 雲端工作階段（Claude Code on the web）</h2>
+<p dir="auto">雲端工作階段是在雲端基礎設施上執行的 Claude Code 工作階段（預設由 Anthropic 管理）。闔上筆電後它仍會繼續執行，你可以從任何裝置查看進度或下達指示。</p>
+<p dir="auto">開啟的地方：</p>
+<ul dir="auto">
+<li>瀏覽器：<a href="https://claude.ai/code" rel="nofollow">claude.ai/code</a></li>
+<li>手機：Claude App（iOS / Android）裡的 <strong>Code</strong> 分頁</li>
+<li>Claude 桌面版 App</li>
+<li>終端機：</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude --cloud</pre></div>
+<p dir="auto">注意事項：</p>
+<ul dir="auto">
+<li>Pro、Max、Ultra 和 Team 方案可以使用；Enterprise 方案則限席位包含 Claude Code 的使用者。</li>
+<li>執行環境由 Anthropic 管理，而且只能用於 Claude Code。</li>
+</ul>
+<p dir="auto">來源：<a href="https://code.claude.com/docs/en/claude-code-on-the-web" rel="nofollow">Claude Code on the web</a>、<a href="https://code.claude.com/docs/en/overview" rel="nofollow">概觀</a></p>
+<h2 dir="auto">3. 自己的電腦 + SSH + tmux</h2>
+<p dir="auto">在自己的電腦上用 tmux 執行 AI 代理，再從手機用 SSH（任何 SSH App 都行）連進去，重新接回工作階段。</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">tmux new -s agent      <span class="pl-c"><span class="pl-c">#</span> start a named session</span>
+claude                 <span class="pl-c"><span class="pl-c">#</span> or: codex</span>
+<span class="pl-c"><span class="pl-c">#</span> detach: press Ctrl+b, then d — the agent keeps running</span>
+tmux attach -t agent   <span class="pl-c"><span class="pl-c">#</span> reattach later, e.g. over SSH from your phone</span></pre></div>
+<p dir="auto">注意事項：</p>
+<ul dir="auto">
+<li>任何終端機工具（Claude Code、Codex 或其他工具）都適用，也能使用你自己的 API 金鑰。</li>
+<li>你的電腦必須保持開機。要從家裡或辦公室以外的網路連進來，需要設定連接埠轉送或 VPN，SSH 的安全性也要由你自己負責。</li>
+<li>如果沒有 tmux（或類似工具），SSH 連線一斷，AI 代理的工作階段就會跟著結束。</li>
+</ul>
+<p dir="auto">來源：<a href="https://github.com/tmux/tmux/wiki/Getting-Started">tmux Getting Started</a></p>
+<h2 dir="auto">4. VPS + SSH + tmux</h2>
+<p dir="auto">和方法 3 相同，只是改在租用的 Linux 伺服器上執行，所以你自己的電腦可以關機。</p>
+<p dir="auto">在伺服器上安裝工具：</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Claude Code (native installer)</span>
+curl -fsSL https://claude.ai/install.sh <span class="pl-k">|</span> bash
+claude --version
+claude doctor
+
+<span class="pl-c"><span class="pl-c">#</span> Codex CLI</span>
+curl -fsSL https://chatgpt.com/codex/install.sh <span class="pl-k">|</span> sh
+<span class="pl-c"><span class="pl-c">#</span> or: npm install -g @openai/codex</span>
+
+<span class="pl-c"><span class="pl-c">#</span> Codex with an API key</span>
+printenv OPENAI_API_KEY <span class="pl-k">|</span> codex login --with-api-key</pre></div>
+<p dir="auto">接著使用方法 3 的 tmux 指令即可。</p>
+<p dir="auto">注意事項：</p>
+<ul dir="auto">
+<li>筆電闔上也會繼續執行；支援 Codex，也能使用你自己的 API 金鑰。</li>
+<li>伺服器要自己架設、自己維護：作業系統與安全性更新、SSH 強化、防火牆、備份。</li>
+</ul>
+<p dir="auto">來源：<a href="https://code.claude.com/docs/en/setup" rel="nofollow">Claude Code 安裝設定</a>、<a href="https://github.com/openai/codex">Codex CLI</a>、<a href="https://developers.openai.com/codex/auth" rel="nofollow">用 API 金鑰登入 Codex</a></p>
+<h2 dir="auto">5. 託管式 AI 代理伺服器（例如 BatonCloud）</h2>
+<p dir="auto">託管服務會直接提供一台現成、專供程式開發 AI 代理使用的雲端伺服器，省去方法 4 的伺服器架設工作。</p>
+<p dir="auto"><a href="https://batoncloud.org/remote-ai-coding?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=remote-guide-pages&amp;utm_content=zh-hant" rel="nofollow">BatonCloud</a> 提供的內容，直接說明如下：</p>
+<ul dir="auto">
+<li>一台屬於你、彼此隔離的伺服器（microVM），已預先安裝 Claude Code；同一台伺服器上也能安裝 Codex 和其他工具。</li>
+<li>瀏覽器終端機（Standard 方案起），用手機瀏覽器也能使用；App 即將推出。</li>
+<li>所有方案都可以使用你自己的 Anthropic API 金鑰。</li>
+<li>付費伺服器在你關閉頁面後仍會繼續執行。</li>
+<li>方案每月 $14.9 起（Lite：聊天、檔案和 API，<strong>沒有終端機</strong>）。要在終端機裡執行 Claude Code，需要 Standard（每月 $39）或更高的方案。</li>
+</ul>
+<p dir="auto">這是由第三方經營的付費服務，經營者並非 Anthropic 或 OpenAI。</p>
+<hr>
+<h2 dir="auto">tmux 速查表</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>動作</th>
+<th>指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建立具名的新工作階段</td>
+<td><code class="notranslate">tmux new -s &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>分離（讓它繼續執行）</td>
+<td><code class="notranslate">Ctrl+b</code>，接著按 <code class="notranslate">d</code></td>
+</tr>
+<tr>
+<td>重新接回</td>
+<td><code class="notranslate">tmux attach -t &lt;name&gt;</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">常見問題</h2>
+<p dir="auto"><strong>Remote Control 或雲端工作階段可以用 Anthropic API 金鑰嗎？</strong><br>
+不行。兩者都需要 Claude 付費方案。方法 3–5 可以使用你自己的 API 金鑰。</p>
+<p dir="auto"><strong>哪些方法支援 Codex？</strong><br>
+方法 3、4 和 5。Codex CLI 在任何終端機都能執行；方法 1 和 2 是 Claude Code 的功能。</p>
+<p dir="auto"><strong>可以用手機瀏覽器查看雲端工作階段嗎？</strong><br>
+文件中列出的是桌面瀏覽器，以及 iOS 和 Android 版的 Claude App。在手機上請使用 Claude App。</p>
+<h2 dir="auto">參與貢獻</h2>
+<p dir="auto">發現內容過時或有錯誤？歡迎開 issue 或送 pull request，最好附上原始來源的連結。</p>
+<h2 dir="auto">授權</h2>
+<p dir="auto">文字內容：<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>。Claude 與 Claude Code 是 Anthropic 的商標；Codex 是 OpenAI 的商標。本指南與 Anthropic、OpenAI 均無關聯。</p>
+</main>
+<footer>Source: <a href="https://github.com/BatonCloud/claude-code-remote-guide">github.com/BatonCloud/claude-code-remote-guide</a> · CC BY 4.0</footer>
+</body>
+</html>

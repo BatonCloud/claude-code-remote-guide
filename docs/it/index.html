@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code e Codex da remoto: 5 modi per tenerli attivi e controllarli dal telefono</title>
+<meta name="description" content="Hai avviato un&#x27;attività lunga in Claude Code (o in Codex) e ora devi alzarti dalla scrivania. Questa guida mette a confronto i cinque modi concreti per far lavorare l&#x27;agente anche in tua assenza e controllarne l&#x27;avanzamento dal telefono o da un altro computer, con i comandi esatti per ciascuno.">
+<link rel="canonical" href="https://batoncloud.github.io/claude-code-remote-guide/it/">
+<link rel="alternate" hreflang="en" href="https://batoncloud.github.io/claude-code-remote-guide/">
+<link rel="alternate" hreflang="ja" href="https://batoncloud.github.io/claude-code-remote-guide/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://batoncloud.github.io/claude-code-remote-guide/zh-hant/">
+<link rel="alternate" hreflang="ko" href="https://batoncloud.github.io/claude-code-remote-guide/ko/">
+<link rel="alternate" hreflang="de" href="https://batoncloud.github.io/claude-code-remote-guide/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://batoncloud.github.io/claude-code-remote-guide/pt-br/">
+<link rel="alternate" hreflang="fr" href="https://batoncloud.github.io/claude-code-remote-guide/fr/">
+<link rel="alternate" hreflang="es" href="https://batoncloud.github.io/claude-code-remote-guide/es/">
+<link rel="alternate" hreflang="it" href="https://batoncloud.github.io/claude-code-remote-guide/it/">
+<link rel="alternate" hreflang="x-default" href="https://batoncloud.github.io/claude-code-remote-guide/">
+<style>body{max-width:860px;margin:0 auto;padding:24px 18px 64px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans CJK JP","Noto Sans KR",sans-serif;color:#1f2328;background:#fff}
+a{color:#0969da}h1{font-size:1.9em;line-height:1.3}h2{margin-top:2em;border-bottom:1px solid #d0d7de;padding-bottom:.3em}
+pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8fa;padding:.1em .3em;border-radius:4px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d0d7de;padding:6px 10px;vertical-align:top}blockquote{margin:0;padding:0 1em;color:#59636e;border-left:4px solid #d0d7de}
+footer{margin-top:48px;font-size:13px;color:#59636e}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}a{color:#4493f8}pre,code{background:#161b22}th,td{border-color:#30363d}h2{border-color:#30363d}}</style>
+</head>
+<body>
+<main>
+<h1 dir="auto">Claude Code e Codex da remoto: 5 modi per tenerli attivi e controllarli dal telefono</h1>
+<p dir="auto"><a href="https://batoncloud.github.io/claude-code-remote-guide/">English</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/ja/">日本語</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/zh-hant/">繁體中文</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/ko/">한국어</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/de/">Deutsch</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/pt-br/">Português (Brasil)</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/fr/">Français</a> · <a href="https://batoncloud.github.io/claude-code-remote-guide/es/">Español</a> · <strong>Italiano</strong></p>
+<p dir="auto">Hai avviato un'attività lunga in Claude Code (o in Codex) e ora devi alzarti dalla scrivania. Questa guida mette a confronto i cinque modi concreti per far lavorare l'agente anche in tua assenza e controllarne l'avanzamento dal telefono o da un altro computer, con i comandi esatti per ciascuno.</p>
+<p dir="auto">Tutte le informazioni provengono dalla documentazione linkata sotto ogni sezione e sono state verificate a dicembre 2026. Le funzionalità cambiano: se qualcosa non è più aggiornato, apri una issue.</p>
+<blockquote>
+<p dir="auto"><strong>Trasparenza:</strong> questa guida è curata da <a href="https://batoncloud.org/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=remote-guide-pages&amp;utm_content=it" rel="nofollow">BatonCloud</a>, che corrisponde all'opzione 5 qui sotto. Con le opzioni 1–4 non abbiamo nulla a che fare, e abbiamo cercato di descrivere ogni opzione in modo equilibrato. Le correzioni sono benvenute.</p>
+</blockquote>
+<h2 dir="auto">In sintesi</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>Continua a funzionare a portatile chiuso</th>
+<th>Funziona con Codex</th>
+<th>La tua chiave API</th>
+<th>Cosa ti serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Remote Control</td>
+<td>No (il computer deve restare acceso)</td>
+<td>No</td>
+<td>No</td>
+<td>Un piano Claude a pagamento</td>
+</tr>
+<tr>
+<td>2. Sessioni cloud (Claude Code on the web)</td>
+<td>Sì</td>
+<td>No</td>
+<td>No</td>
+<td>Un piano Claude a pagamento</td>
+</tr>
+<tr>
+<td>3. Il tuo computer + SSH + tmux</td>
+<td>No (il computer deve restare acceso)</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Port forwarding o una VPN per raggiungerlo dall'esterno</td>
+</tr>
+<tr>
+<td>4. Una VPS + SSH + tmux</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Un server che configuri e gestisci tu</td>
+</tr>
+<tr>
+<td>5. Un server per agenti in hosting (ad es. BatonCloud)</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Un piano mensile a pagamento</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>Scelta rapida:</strong></p>
+<ul dir="auto">
+<li>Hai un piano Claude e il computer resta acceso → <strong>1. Remote Control</strong>.</li>
+<li>Hai un piano Claude e vuoi chiudere il portatile → <strong>2. Sessioni cloud</strong>.</li>
+<li>Usi Codex, una chiave API o altri strumenti da terminale → <strong>3</strong>, <strong>4</strong> o <strong>5</strong>, a seconda che il computer resti acceso e che tu voglia gestire un server in prima persona.</li>
+</ul>
+<hr>
+<h2 dir="auto">1. Remote Control (integrato in Claude Code)</h2>
+<p dir="auto">Remote Control collega l'app Claude sul telefono (iOS / Android) o <a href="https://claude.ai/code" rel="nofollow">claude.ai/code</a> nel browser a una sessione di Claude Code <strong>in esecuzione sul tuo computer</strong>.</p>
+<p dir="auto">Puoi avviarlo in uno di questi modi:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude remote-control      <span class="pl-c"><span class="pl-c">#</span> alias: claude rc (server mode)</span>
+claude --remote-control    <span class="pl-c"><span class="pl-c">#</span> alias: --rc</span></pre></div>
+<p dir="auto">oppure digitando <code class="notranslate">/remote-control</code> (alias <code class="notranslate">/rc</code>) all'interno di una sessione già avviata.</p>
+<p dir="auto">Da sapere:</p>
+<ul dir="auto">
+<li>Disponibile nei piani Pro, Max, Ultra, Team ed Enterprise. <strong>Le chiavi API non sono supportate.</strong> Nei piani Team ed Enterprise, prima un Owner dell'organizzazione deve attivare la funzione.</li>
+<li>Il computer deve restare acceso e il processo <code class="notranslate">claude</code> deve continuare a girare. Se il portatile va in sospensione o la rete cade, Claude Code si riconnette automaticamente quando la macchina torna online.</li>
+</ul>
+<p dir="auto">Fonte: <a href="https://code.claude.com/docs/en/remote-control" rel="nofollow">documentazione di Remote Control</a></p>
+<h2 dir="auto">2. Sessioni cloud (Claude Code on the web)</h2>
+<p dir="auto">Una sessione cloud è una sessione di Claude Code che gira su un'infrastruttura cloud (gestita da Anthropic per impostazione predefinita). Continua a funzionare anche dopo che hai chiuso il portatile, e puoi controllarla o darle indicazioni da qualsiasi dispositivo.</p>
+<p dir="auto">Dove aprirla:</p>
+<ul dir="auto">
+<li>Browser: <a href="https://claude.ai/code" rel="nofollow">claude.ai/code</a></li>
+<li>Telefono: la scheda <strong>Code</strong> nell'app Claude (iOS / Android)</li>
+<li>L'app desktop di Claude</li>
+<li>Terminale:</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude --cloud</pre></div>
+<p dir="auto">Da sapere:</p>
+<ul dir="auto">
+<li>Disponibile nei piani Pro, Max, Ultra e Team, e per gli utenti Enterprise la cui licenza include Claude Code.</li>
+<li>L'ambiente è gestito da Anthropic ed è riservato a Claude Code.</li>
+</ul>
+<p dir="auto">Fonti: <a href="https://code.claude.com/docs/en/claude-code-on-the-web" rel="nofollow">Claude Code on the web</a>, <a href="https://code.claude.com/docs/en/overview" rel="nofollow">Panoramica</a></p>
+<h2 dir="auto">3. Il tuo computer + SSH + tmux</h2>
+<p dir="auto">Esegui l'agente dentro tmux sul tuo computer, poi collegati via SSH dal telefono (con qualsiasi app SSH) e ricollegati alla sessione.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">tmux new -s agent      <span class="pl-c"><span class="pl-c">#</span> start a named session</span>
+claude                 <span class="pl-c"><span class="pl-c">#</span> or: codex</span>
+<span class="pl-c"><span class="pl-c">#</span> detach: press Ctrl+b, then d — the agent keeps running</span>
+tmux attach -t agent   <span class="pl-c"><span class="pl-c">#</span> reattach later, e.g. over SSH from your phone</span></pre></div>
+<p dir="auto">Da sapere:</p>
+<ul dir="auto">
+<li>Funziona con qualsiasi strumento da terminale (Claude Code, Codex e altri) e con la tua chiave API.</li>
+<li>Il computer deve restare acceso. Per raggiungerlo da fuori dalla rete di casa o dell'ufficio ti servono il port forwarding o una VPN, e la sicurezza di SSH è sotto la tua responsabilità.</li>
+<li>Senza tmux (o uno strumento simile), la sessione dell'agente termina quando la connessione SSH cade.</li>
+</ul>
+<p dir="auto">Fonte: <a href="https://github.com/tmux/tmux/wiki/Getting-Started">tmux Getting Started</a></p>
+<h2 dir="auto">4. Una VPS + SSH + tmux</h2>
+<p dir="auto">Come l'opzione 3, ma su un server Linux a noleggio, quindi il tuo computer può restare spento.</p>
+<p dir="auto">Installa gli strumenti sul server:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Claude Code (native installer)</span>
+curl -fsSL https://claude.ai/install.sh <span class="pl-k">|</span> bash
+claude --version
+claude doctor
+
+<span class="pl-c"><span class="pl-c">#</span> Codex CLI</span>
+curl -fsSL https://chatgpt.com/codex/install.sh <span class="pl-k">|</span> sh
+<span class="pl-c"><span class="pl-c">#</span> or: npm install -g @openai/codex</span>
+
+<span class="pl-c"><span class="pl-c">#</span> Codex with an API key</span>
+printenv OPENAI_API_KEY <span class="pl-k">|</span> codex login --with-api-key</pre></div>
+<p dir="auto">Poi usa i comandi tmux dell'opzione 3.</p>
+<p dir="auto">Da sapere:</p>
+<ul dir="auto">
+<li>Continua a funzionare a portatile chiuso; funziona con Codex e con le tue chiavi API.</li>
+<li>La configurazione e la manutenzione del server sono a carico tuo: aggiornamenti del sistema operativo e di sicurezza, hardening di SSH, firewall, backup.</li>
+</ul>
+<p dir="auto">Fonti: <a href="https://code.claude.com/docs/en/setup" rel="nofollow">Installazione di Claude Code</a>, <a href="https://github.com/openai/codex">Codex CLI</a>, <a href="https://developers.openai.com/codex/auth" rel="nofollow">Accesso a Codex con una chiave API</a></p>
+<h2 dir="auto">5. Un server per agenti in hosting (ad es. BatonCloud)</h2>
+<p dir="auto">Un servizio in hosting ti mette a disposizione un server cloud già pronto per gli agenti di coding, così salti la configurazione del server dell'opzione 4.</p>
+<p dir="auto">Cosa offre <a href="https://batoncloud.org/remote-ai-coding?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=remote-guide-pages&amp;utm_content=it" rel="nofollow">BatonCloud</a>, senza giri di parole:</p>
+<ul dir="auto">
+<li>Un server tutto tuo e isolato (microVM) con Claude Code preinstallato; sullo stesso server puoi installare Codex e altri strumenti.</li>
+<li>Un terminale nel browser (dal piano Standard in su) che funziona anche nel browser del telefono; le app arriveranno a breve.</li>
+<li>Con qualsiasi piano puoi usare la tua chiave API Anthropic.</li>
+<li>I server a pagamento continuano a girare anche dopo che hai chiuso la pagina.</li>
+<li>Piani a partire da $14.9/mese (Lite: chat, file e API, <strong>niente terminale</strong>). Per eseguire Claude Code nel terminale serve Standard ($39/mese) o superiore.</li>
+</ul>
+<p dir="auto">È un servizio a pagamento gestito da terzi, non da Anthropic né da OpenAI.</p>
+<hr>
+<h2 dir="auto">Promemoria tmux</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Azione</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuova sessione con nome</td>
+<td><code class="notranslate">tmux new -s &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>Staccarsi (la sessione resta attiva)</td>
+<td><code class="notranslate">Ctrl+b</code>, poi <code class="notranslate">d</code></td>
+</tr>
+<tr>
+<td>Ricollegarsi</td>
+<td><code class="notranslate">tmux attach -t &lt;name&gt;</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">FAQ</h2>
+<p dir="auto"><strong>Posso usare una chiave API Anthropic con Remote Control o con le sessioni cloud?</strong><br>
+No. Entrambi richiedono un piano Claude a pagamento. Le opzioni 3–5 funzionano con la tua chiave API.</p>
+<p dir="auto"><strong>Quali opzioni funzionano con Codex?</strong><br>
+Le opzioni 3, 4 e 5. Codex CLI gira in qualsiasi terminale; le opzioni 1 e 2 sono funzionalità di Claude Code.</p>
+<p dir="auto"><strong>Posso controllare le sessioni cloud dal browser del telefono?</strong><br>
+La documentazione indica i browser desktop e l'app Claude per iOS e Android. Sul telefono, usa l'app Claude.</p>
+<h2 dir="auto">Contribuire</h2>
+<p dir="auto">Hai trovato qualcosa di obsoleto o sbagliato? Apri una issue o una pull request, possibilmente con un link alla fonte originale.</p>
+<h2 dir="auto">Licenza</h2>
+<p dir="auto">Testo: <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>. Claude e Claude Code sono marchi di Anthropic; Codex è un marchio di OpenAI. Questa guida non ha alcun legame con Anthropic né con OpenAI.</p>
+</main>
+<footer>Source: <a href="https://github.com/BatonCloud/claude-code-remote-guide">github.com/BatonCloud/claude-code-remote-guide</a> · CC BY 4.0</footer>
+</body>
+</html>
